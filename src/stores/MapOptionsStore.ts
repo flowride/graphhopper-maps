@@ -5,6 +5,7 @@ import {
     SelectMapLayer,
     ToggleExternalMVTLayer,
     ToggleRoutingGraph,
+    ToggleTrafficLayer,
     ToggleUrbanDensityLayer,
 } from '@/actions/Actions'
 import config from 'config'
@@ -24,6 +25,7 @@ export interface MapOptionsStoreState {
     routingGraphEnabled: boolean
     urbanDensityEnabled: boolean
     externalMVTEnabled: boolean
+    trafficLayerEnabled: boolean
 }
 
 export interface StyleOption {
@@ -186,6 +188,7 @@ export default class MapOptionsStore extends Store<MapOptionsStoreState> {
             routingGraphEnabled: false,
             urbanDensityEnabled: false,
             externalMVTEnabled: false,
+            trafficLayerEnabled: false,
             isMapLoaded: false,
         }
     }
@@ -212,6 +215,11 @@ export default class MapOptionsStore extends Store<MapOptionsStoreState> {
             return {
                 ...state,
                 externalMVTEnabled: action.externalMVTLayerEnabled,
+            }
+        } else if (action instanceof ToggleTrafficLayer) {
+            return {
+                ...state,
+                trafficLayerEnabled: action.trafficLayerEnabled,
             }
         } else if (action instanceof MapIsLoaded) {
             return {

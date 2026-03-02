@@ -187,6 +187,14 @@ export class ToggleExternalMVTLayer implements Action {
     }
 }
 
+export class ToggleTrafficLayer implements Action {
+    readonly trafficLayerEnabled: boolean
+
+    constructor(trafficLayerEnabled: boolean) {
+        this.trafficLayerEnabled = trafficLayerEnabled
+    }
+}
+
 export class MapIsLoaded implements Action {}
 
 export class MoveMapToPoint implements Action {
