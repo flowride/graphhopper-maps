@@ -51,6 +51,7 @@ import LocationButton from '@/map/LocationButton'
 import { SettingsContext } from '@/contexts/SettingsContext'
 import usePOIsLayer from '@/layers/UsePOIsLayer'
 import useCurrentLocationLayer from '@/layers/UseCurrentLocationLayer'
+import useTrafficLayer from '@/layers/UseTrafficLayer'
 
 export const POPUP_CONTAINER_ID = 'popup-container'
 export const SIDEBAR_CONTENT_ID = 'sidebar-content'
@@ -132,6 +133,7 @@ export default function App() {
     usePathDetailsLayer(map, pathDetails, showPaths)
     usePOIsLayer(map, pois)
     useCurrentLocationLayer(map, currentLocation)
+    useTrafficLayer(map, mapOptions.trafficLayerEnabled)
 
     const isSmallScreen = useMediaQuery({ query: '(max-width: 44rem)' })
     return (

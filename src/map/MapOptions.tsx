@@ -2,7 +2,13 @@ import { useState, useEffect, useRef } from 'react'
 import styles from './MapOptions.module.css'
 import { MapOptionsStoreState } from '@/stores/MapOptionsStore'
 import Dispatcher from '@/stores/Dispatcher'
-import { SelectMapLayer, ToggleExternalMVTLayer, ToggleRoutingGraph, ToggleUrbanDensityLayer } from '@/actions/Actions'
+import {
+    SelectMapLayer,
+    ToggleExternalMVTLayer,
+    ToggleRoutingGraph,
+    ToggleTrafficLayer,
+    ToggleUrbanDensityLayer,
+} from '@/actions/Actions'
 import PlainButton from '@/PlainButton'
 import LayerImg from './layer-group-solid.svg'
 import * as config from 'config'
@@ -114,6 +120,18 @@ const Options = function ({ storeState, notifyChanged }: OptionsProps) {
                     </div>
                 </>
             )}
+            <div className={styles.option}>
+                <input
+                    type="checkbox"
+                    id="traffic-layer-checkbox"
+                    checked={storeState.trafficLayerEnabled}
+                    onChange={e => {
+                        notifyChanged()
+                        Dispatcher.dispatch(new ToggleTrafficLayer(e.target.checked))
+                    }}
+                />
+                <label htmlFor="traffic-layer-checkbox">Trafic (vitesse)</label>
+            </div>
         </div>
     )
 }
